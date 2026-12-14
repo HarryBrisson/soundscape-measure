@@ -1,0 +1,51 @@
+{
+ "contract": "byop/v1",
+ "source": "soundscape",
+ "source_url": "https://soundscape.wardwise.org/",
+ "layers": {
+  "music_ties": {
+   "file": "music_ties.geojson",
+   "kind": "points",
+   "as_of": "2026-12-14",
+   "value": "a share of one tie between a Chicago musician and a place: a place, a 50 m step along a street, or a 250 m grid point over a community area; ties and ties weighted by YouTube plays"
+  }
+ },
+ "metrics": {
+  "music_place_ties_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "ties",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Music Places",
+   "description": "Places tied to Chicago's musicians (where they were born, lived, played, recorded or are remembered) per square kilometre. Hear them at soundscape.wardwise.org.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, venues, clubs, blues, jazz, house, drill, gospel, heritage"
+  },
+  "music_heritage_weighted_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "prestige",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Music Heritage",
+   "description": "Music places per square kilometre, with places tied to more widely played artists counting for more.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Each tie is weighted by log10(1 + the artist's YouTube plays), counting videos on the artist's own channels.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, famous, heritage, plays, youtube"
+  }
+ }
+}
