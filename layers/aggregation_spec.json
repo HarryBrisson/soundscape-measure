@@ -46,6 +46,96 @@
    "default_weight": 0,
    "time_invariant": true,
    "keywords": "music, musicians, famous, heritage, plays, youtube"
+  },
+  "music_roots_weighted_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "prestige_roots",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Music Roots",
+   "description": "Where Chicago musicians were born, grew up, lived or went to school, per square kilometre, with widely played artists counting for more.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Only roots ties count (born, grew up, lived, studied, and the neighbourhood an artist is identified with), each weighted by log10(1 + the artist's YouTube plays). Colleges count as studied.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, hometown, grew up, roots, famous, school"
+  },
+  "music_stages_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "ties_stage",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Music Stages",
+   "description": "Places where Chicago musicians played or held residencies, per square kilometre.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Only ties of artists playing at a place (a show or a residency) count.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, venues, clubs, concerts, stages, live music"
+  },
+  "music_studios_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "ties_studio",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Music Studios",
+   "description": "Places where Chicago musicians recorded, ran labels, owned businesses or worked, per square kilometre.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Only ties of recording, running a label, owning or working at a place count.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, studios, recording, labels, record shops"
+  },
+  "music_sung_about_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "ties_song",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Sung About",
+   "description": "Places named in songs by Chicago musicians, per square kilometre.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Only ties of a place named in an artist's song count. Songs were found through each artist's research, not a full search of lyrics, so this undercounts.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, songs, lyrics, sung about, named in song"
+  },
+  "music_remembered_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "ties_memorial",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Music Remembered",
+   "description": "Murals, memorials, honorary streets and graves for Chicago musicians, per square kilometre.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Only memorial ties count: murals, memorials, honorary names and graves.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, murals, memorials, graves, honorary streets, remembrance"
   }
  }
 }
