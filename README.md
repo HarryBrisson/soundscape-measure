@@ -6,13 +6,13 @@ musicians where you can hear their songs as you go. Every tie on the map shows i
 
 This repo holds the published layer only. The site and its pipeline live elsewhere.
 
-## Results (built 2026-12-14)
+## Results (built 2026-12-15)
 
-- **402 artists, 2,300 ties to places.** The 100 most played on YouTube, plus at least five artists
+- **402 artists, 2,693 ties to places.** The 100 most played on YouTube, plus at least five artists
   found for each community area, many of them local and little known.
-- **Most music places per km²:** the Loop (54.7), Near North Side (22.8), Near South Side (17.9),
-  Lake View (17.4), Grand Boulevard (16.7). The median community area has 2.3.
-- **Fewest:** O'Hare (0.26), South Deering (0.27), Hegewisch (0.32), Riverdale (0.56). Every community
+- **Most music places per km²:** the Loop (57.7), Near North Side (26.7), Near South Side (20.6),
+  Grand Boulevard (19.9), Lake View (18.5). The median community area has 2.5.
+- **Fewest:** O'Hare (0.29), Hegewisch (0.33), South Deering (0.41), Dunning (0.81). Every community
   area and ward has music places.
 
 ## Metrics
@@ -25,15 +25,17 @@ This repo holds the published layer only. The site and its pipeline live elsewhe
 | `music_schools_per_sqkm` | studied there, from grade school to college | Loop, Douglas, Kenwood | 24 |
 | `music_stages_per_sqkm` | played there | Loop, Lake View, Near North Side | 8 |
 | `music_studios_per_sqkm` | recorded, ran a label or worked there | Near South Side, Loop, Near North Side | 24 |
-| `music_sung_about_per_sqkm` | named in a song | Kenwood, Oakland, Douglas | 25 |
-| `music_remembered_per_sqkm` | murals, memorials and graves | Grand Boulevard, Greater Grand Crossing, Douglas | 30 |
+| `music_sung_about_per_sqkm` | named in a song | Near North Side, Oakland, Grand Boulevard | 0 |
+| `music_remembered_per_sqkm` | murals, memorials and graves | Grand Boulevard, Greater Grand Crossing, Douglas | 26 |
 
 All are `sum` metrics per km², higher is better, in the culture category with `default_weight` 0.
 "Weighted by plays" multiplies each tie by log10(1 + the artist's YouTube plays). An artist tied to a
 place twice in the same way counts once.
 
-**Sung about is thin.** It rests on 50 ties, found only where research on an artist mentioned the song,
-so read its zeros as "none found".
+**Sung about comes from lyrics.** We read the lyrics of 13,852 songs by these artists for Chicago places.
+A model confirmed each hit, and wrong matches found by hand were removed. The metric rests on 441 ties.
+About 40% of the artists' songs had no public lyrics, so some places are missed. Rappers name far more
+places than other musicians, so the scores lean toward them.
 
 ## How it works
 
@@ -47,14 +49,14 @@ so read its zeros as "none found".
 3. **Locations.** Addresses go through the City of Chicago street centerlines (Ward Wise's geocoder),
    intersections through the centerlines' cross streets, and the rest by name through Nominatim.
 4. **Points.** Each tie is one point. A place gives it to the area it is in. A street is a point every
-   50 m sharing the tie, so an area gets its share by length. A tie to a whole neighborhood, and a tie to
+   50 m sharing the tie, so an area gets its share by length. A tie to a whole neighborhood, including one named in a song, and a tie to
    an artist's current home, is shared over a 250 m grid across the community area, so no home's location
    is published.
 
 ## Files
 
 - `layers/aggregation_spec.json`: the spec.
-- `layers/music_ties.geojson`: 22,481 points with `ties`, `prestige`, the same split by kind
+- `layers/music_ties.geojson`: 47,971 points with `ties`, `prestige`, the same split by kind
   (`ties_roots`, `ties_school`, `ties_stage`, `ties_studio`, `ties_memorial`, `ties_song`, `ties_other`,
   `prestige_roots`) and `from` (place, street, community_area).
 
