@@ -6,7 +6,7 @@
   "music_ties": {
    "file": "music_ties.geojson",
    "kind": "points",
-   "as_of": "2026-12-14",
+   "as_of": "2026-12-15",
    "value": "a share of one tie between a Chicago musician and a place: a place, a 50 m step along a street, or a 250 m grid point over a community area; ties and ties weighted by YouTube plays"
   }
  },
@@ -55,15 +55,33 @@
    "unit": "per km²",
    "direction": "higher",
    "label": "Music Roots",
-   "description": "Where Chicago musicians were born, grew up, lived or went to school, per square kilometre, with widely played artists counting for more.",
-   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Only roots ties count (born, grew up, lived, studied, and the neighbourhood an artist is identified with), each weighted by log10(1 + the artist's YouTube plays). Colleges count as studied.",
+   "description": "Where Chicago musicians were born, grew up or lived, per square kilometre, with widely played artists counting for more.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Only roots ties count (born, grew up, lived, and the neighbourhood an artist is identified with), each weighted by log10(1 + the artist's YouTube plays).",
    "category": "culture",
    "extra_categories": [
     "community_vitality"
    ],
    "default_weight": 0,
    "time_invariant": true,
-   "keywords": "music, musicians, hometown, grew up, roots, famous, school"
+   "keywords": "music, musicians, hometown, grew up, roots, famous"
+  },
+  "music_schools_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "ties_school",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Musicians' Schools",
+   "description": "Schools and colleges where Chicago musicians studied, per square kilometre, counted once for each musician.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood or to a current home is shared over the community area's land, so no home location is published. Only ties of an artist studying at a place count, from grade schools to colleges and music schools.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, schools, high school, college, studied, alumni"
   },
   "music_stages_per_sqkm": {
    "layer": "music_ties",

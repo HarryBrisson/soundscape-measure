@@ -8,10 +8,10 @@ This repo holds the published layer only. The site and its pipeline live elsewhe
 
 ## Results (built 2026-12-14)
 
-- **402 artists, 2,269 ties to places.** The 100 most played on YouTube, plus at least five artists
+- **402 artists, 2,300 ties to places.** The 100 most played on YouTube, plus at least five artists
   found for each community area, many of them local and little known.
 - **Most music places per km²:** the Loop (54.7), Near North Side (22.8), Near South Side (17.9),
-  Lake View (17.1), Grand Boulevard (16.7). The median community area has 2.2.
+  Lake View (17.4), Grand Boulevard (16.7). The median community area has 2.3.
 - **Fewest:** O'Hare (0.26), South Deering (0.27), Hegewisch (0.32), Riverdale (0.56). Every community
   area and ward has music places.
 
@@ -21,7 +21,8 @@ This repo holds the published layer only. The site and its pipeline live elsewhe
 |---|---|---|---|
 | `music_place_ties_per_sqkm` | every tie between a musician and a place | Loop, Near North Side, Near South Side | 0 |
 | `music_heritage_weighted_per_sqkm` | every tie, weighted by plays | Loop, Near North Side, Grand Boulevard | 0 |
-| `music_roots_weighted_per_sqkm` | born, grew up, lived or studied there, weighted by plays | Loop, Douglas, Kenwood | 2 |
+| `music_roots_weighted_per_sqkm` | born, grew up or lived there, weighted by plays | Oakland, Douglas, Kenwood | 2 |
+| `music_schools_per_sqkm` | studied there, from grade school to college | Loop, Douglas, Kenwood | 24 |
 | `music_stages_per_sqkm` | played there | Loop, Lake View, Near North Side | 8 |
 | `music_studios_per_sqkm` | recorded, ran a label or worked there | Near South Side, Loop, Near North Side | 24 |
 | `music_sung_about_per_sqkm` | named in a song | Kenwood, Oakland, Douglas | 25 |
@@ -31,11 +32,8 @@ All are `sum` metrics per km², higher is better, in the culture category with `
 "Weighted by plays" multiplies each tie by log10(1 + the artist's YouTube plays). An artist tied to a
 place twice in the same way counts once.
 
-Two limits to know about:
-
-- **Roots includes colleges.** "Studied" covers Columbia College, Roosevelt and UIC as well as high
-  schools, which lifts the Loop and Near West Side.
-- **Sung about is thin.** It rests on 50 ties, found only where research on an artist mentioned the song.
+**Sung about is thin.** It rests on 50 ties, found only where research on an artist mentioned the song,
+so read its zeros as "none found".
 
 ## How it works
 
@@ -56,8 +54,8 @@ Two limits to know about:
 ## Files
 
 - `layers/aggregation_spec.json`: the spec.
-- `layers/music_ties.geojson`: 21,660 points with `ties`, `prestige`, the same split by kind
-  (`ties_roots`, `ties_stage`, `ties_studio`, `ties_memorial`, `ties_song`, `ties_other`,
+- `layers/music_ties.geojson`: 22,481 points with `ties`, `prestige`, the same split by kind
+  (`ties_roots`, `ties_school`, `ties_stage`, `ties_studio`, `ties_memorial`, `ties_song`, `ties_other`,
   `prestige_roots`) and `from` (place, street, community_area).
 
     byop validate layers
