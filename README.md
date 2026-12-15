@@ -22,7 +22,7 @@ This repo holds the published layer only. The site and its pipeline live elsewhe
 | `music_place_ties_per_sqkm` | every tie between a musician and a place | Loop, Near North Side, Near South Side | 0 |
 | `music_heritage_weighted_per_sqkm` | every tie, weighted by plays | Loop, Near North Side, Grand Boulevard | 0 |
 | `music_roots_weighted_per_sqkm` | born, grew up or lived there, weighted by plays | Oakland, Douglas, Kenwood | 2 |
-| `music_schools_per_sqkm` | studied there, from grade school to college | Loop, Douglas, Kenwood | 24 |
+| `music_schools_per_sqkm` | studied there, from grade school to college | Loop, Douglas, Lincoln Park | 24 |
 | `music_stages_per_sqkm` | played there | Loop, Lake View, Near North Side | 8 |
 | `music_studios_per_sqkm` | recorded, ran a label or worked there | Near South Side, Loop, Near North Side | 24 |
 | `music_sung_about_per_sqkm` | named in a song | Near North Side, Oakland, Grand Boulevard | 0 |
