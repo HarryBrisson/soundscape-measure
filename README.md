@@ -27,6 +27,11 @@ This repo holds the published layer only. The site and its pipeline live elsewhe
 | `music_studios_per_sqkm` | recorded, ran a label or worked there | Near South Side, Loop, Near North Side | 24 |
 | `music_sung_about_per_sqkm` | named in a song | Near North Side, Oakland, Grand Boulevard | 0 |
 | `music_remembered_per_sqkm` | murals, memorials and graves | Grand Boulevard, Greater Grand Crossing, Douglas | 26 |
+| `music_rap_per_sqkm` | every tie of rap and drill artists | Loop, Near North Side, Hyde Park | 3 |
+| `music_rnb_per_sqkm` | every tie of R&B and soul artists | Oakland, Douglas, Loop | 12 |
+| `music_rock_per_sqkm` | every tie of rock and punk artists | Loop, Lake View, West Town | 14 |
+| `music_jazz_per_sqkm` | every tie of jazz artists | Loop, Douglas, Hyde Park | 24 |
+| `music_blues_per_sqkm` | every tie of blues artists | Grand Boulevard, Loop, Near South Side | 32 |
 
 All are `sum` metrics per km², higher is better, in the culture category with `default_weight` 0.
 "Weighted by plays" multiplies each tie by log10(1 + the artist's YouTube plays). An artist tied to a
@@ -36,6 +41,11 @@ place twice in the same way counts once.
 A model confirmed each hit, and wrong matches found by hand were removed. The metric rests on 440 ties.
 About 40% of the artists' songs had no public lyrics, so some places are missed. Rappers name far more
 places than other musicians, so the scores lean toward them.
+
+**Genres.** A model gave each artist one main genre from Spotify's tags and what is known about them, and clear errors
+were fixed by hand. Some little-known artists' genres are a best guess. Only the five genres with at least three artists in
+19 or more community areas are scored; house, gospel, Latin, classical and pop have too few, and folk leans on three artists.
+More than half of the rap ties (352 of 647) are places named in lyrics.
 
 ## How it works
 
@@ -61,6 +71,6 @@ places than other musicians, so the scores lean toward them.
 - `layers/aggregation_spec.json`: the spec.
 - `layers/music_ties.geojson`: 47,969 points with `ties`, `prestige`, the same split by kind
   (`ties_roots`, `ties_school`, `ties_stage`, `ties_studio`, `ties_memorial`, `ties_song`, `ties_other`,
-  `prestige_roots`) and `from` (place, street, community_area).
+  `prestige_roots`), by genre (`genre_rap`, `genre_rnb`, `genre_rock`, `genre_jazz`, `genre_blues`) and `from` (place, street, community_area).
 
     byop validate layers

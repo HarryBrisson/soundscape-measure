@@ -6,7 +6,7 @@
   "music_ties": {
    "file": "music_ties.geojson",
    "kind": "points",
-   "as_of": "2026-12-15",
+   "as_of": "2026-12-16",
    "value": "a share of one tie between a Chicago musician and a place: a place, a 50 m step along a street, or a 250 m grid point over a community area; ties and ties weighted by YouTube plays"
   }
  },
@@ -154,6 +154,96 @@
    "default_weight": 0,
    "time_invariant": true,
    "keywords": "music, murals, memorials, graves, honorary streets, remembrance"
+  },
+  "music_rap_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "genre_rap",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Rap and Drill Places",
+   "description": "Places tied to Chicago's rap and drill artists, where they were born, lived, played, recorded, sang about or are remembered, per square kilometre. More than half of these ties are places named in lyrics, so the score also follows where rappers mention, not only where they lived or played.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood (including one named in a song) or to a current home is shared over the community area's land, so no home location is published. Only ties of rap and drill artists count. A model gave each artist one main genre from Spotify's tags and what is known about them; clear errors were fixed by hand.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, rap, hip hop, drill, rappers"
+  },
+  "music_rnb_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "genre_rnb",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "R&B and Soul Places",
+   "description": "Places tied to Chicago's R&B and soul artists, where they were born, lived, played, recorded, sang about or are remembered, per square kilometre.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood (including one named in a song) or to a current home is shared over the community area's land, so no home location is published. Only ties of R&B and soul artists count. A model gave each artist one main genre from Spotify's tags and what is known about them; clear errors were fixed by hand.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, r&b, soul, funk, singers"
+  },
+  "music_rock_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "genre_rock",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Rock and Punk Places",
+   "description": "Places tied to Chicago's rock and punk artists, where they were born, lived, played, recorded, sang about or are remembered, per square kilometre.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood (including one named in a song) or to a current home is shared over the community area's land, so no home location is published. Only ties of rock and punk artists count. A model gave each artist one main genre from Spotify's tags and what is known about them; clear errors were fixed by hand.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, rock, punk, metal, indie, bands"
+  },
+  "music_jazz_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "genre_jazz",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Jazz Places",
+   "description": "Places tied to Chicago's jazz artists, where they were born, lived, played, recorded, sang about or are remembered, per square kilometre.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood (including one named in a song) or to a current home is shared over the community area's land, so no home location is published. Only ties of jazz artists count. A model gave each artist one main genre from Spotify's tags and what is known about them; clear errors were fixed by hand.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, jazz, improvised music, big band"
+  },
+  "music_blues_per_sqkm": {
+   "layer": "music_ties",
+   "combine": "sum",
+   "value": "genre_blues",
+   "per": "area_km2",
+   "unit": "per km²",
+   "direction": "higher",
+   "label": "Blues Places",
+   "description": "Places tied to Chicago's blues artists, where they were born, lived, played, recorded, sang about or are remembered, per square kilometre.",
+   "methodology": "Chicago musicians: the 100 most played on YouTube from a pool of the 300 most-read on Wikipedia (Wikidata people and groups born, raised, formed, working or buried in Chicago), plus at least five found by web search for each community area. Places for each artist were researched with Perplexity web search and each one checked against search results by a second model; sources are listed on soundscape.wardwise.org. Each tie between an artist and a place is one point: a place gives it to the area it is in, a street shares it by length, and a tie to a whole neighborhood (including one named in a song) or to a current home is shared over the community area's land, so no home location is published. Only ties of blues artists count. A model gave each artist one main genre from Spotify's tags and what is known about them; clear errors were fixed by hand.",
+   "category": "culture",
+   "extra_categories": [
+    "community_vitality"
+   ],
+   "default_weight": 0,
+   "time_invariant": true,
+   "keywords": "music, musicians, blues, chicago blues, electric blues"
   }
  }
 }
